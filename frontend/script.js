@@ -1,29 +1,25 @@
-// Automatically use the right URL depending on environment
-const BASE_URL = window.location.hostname === "127.0.0.1" 
-  ? "http://127.0.0.1:3000" 
-  : "https://riceislife-quote-generator-backend.sslip.io";
+// Netlify serves this site as static files only, so there is no backend to
+// call. The quotes live here and are picked in the browser.
+const quotes = [
+  { quote: "Either write something worth reading or do something worth writing.", author: "Benjamin Franklin" },
+  { quote: "I should have been more kind.", author: "Clive James" },
+  { quote: "The only way to do great work is to love what you do.", author: "Steve Jobs" },
+];
 
 const quoteText = document.getElementById("quote-text");
 const quoteAuthor = document.getElementById("quote-author");
 const newQuoteBtn = document.getElementById("new-quote-btn");
 
-async function fetchQuote() {
-  quoteText.textContent = "Loading...";
-  quoteAuthor.textContent = "";
-
-  try {
-    const response = await fetch(`${BASE_URL}/quotes`);
-    const data = await response.json();
-
-    quoteText.textContent = `"${data.quote}"`;
-    quoteAuthor.textContent = `— ${data.author}`;
-
-  } catch (error) {
-    quoteText.textContent = "Oops! Could not fetch a quote.";
-    quoteAuthor.textContent = "";
-    console.error("Error:", error);
-  }
+function randomQuote() {
+  const index = Math.floor(Math.random() * quotes.length);
+  return quotes[index];
 }
 
-fetchQuote();
-newQuoteBtn.addEventListener("click", fetchQuote);
+function showQuote() {
+  const data = randomQuote();
+  quoteText.textContent = `"${data.quote}"`;
+  quoteAuthor.textContent = `— ${data.author}`;
+}
+
+showQuote();
+newQuoteBtn.addEventListener("click", showQuote);
